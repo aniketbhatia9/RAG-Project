@@ -1,0 +1,33 @@
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg17
+    environment:
+      POSTGRES_USER: policyrag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the .env file}
+      POSTGRES_DB: policyrag
+    ports:
+      - "127.0.0.1:5440:5432"   # this PC only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U policyrag -d policyrag"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Started only with: docker compose --profile app up --build
+  api:
+    profiles: [app]
+    build: .
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ConnectionStrings__PolicyRag: Host=db;Database=policyrag;Username=policyrag;Password=${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:8088:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

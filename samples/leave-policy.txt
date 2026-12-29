@@ -1,0 +1,16 @@
+SAMPLE LEAVE POLICY (fictional company, written for this demo)
+
+1. Annual Leave
+Full-time employees receive 24 days of paid annual leave each calendar year. Leave is credited at 2 days per month. Up to 10 unused days can be carried forward to the next year. Requests for more than 3 days in a row must be made at least 7 days in advance.
+
+2. Sick Leave
+Employees receive 12 days of paid sick leave each year. A medical certificate is required when sick leave lasts more than 2 days in a row. Unused sick leave cannot be carried forward or paid out.
+
+3. Parental Leave
+Primary caregivers receive 26 weeks of paid leave. Secondary caregivers receive 15 days of paid leave, to be used within 6 months of the birth or adoption.
+
+4. Approval
+Leave requests are sent to the reporting manager through the leave portal. The manager must respond within 2 working days. If there is no response, the request goes to the HR team.
+
+5. Remote Work
+Employees may work from home up to 2 days a week with their manager's approval. Remote work days are not counted as leave.
